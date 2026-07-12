@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom colors */
+.light {
+  --primary: 253, 246, 236;
+  --secondary: 67, 41, 12;
+  --tertiary: 240, 224, 200;
+
+  --tr-primary: 255, 253, 249;
+  --tr-secondary: 250, 240, 224;
+}
+
+.dark {
+  --primary: 41, 26, 14;
+  --secondary: 240, 224, 200;
+  --tertiary: 61, 40, 20;
+
+  --tr-primary: 51, 33, 17;
+  --tr-secondary: 71, 47, 24;
+}
+
+/* Font definitions */
+@font-face {
+  font-family: 'Kanit';
+  src: url('/fonts/Kanit/Kanit-SemiBold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  src: url('/fonts/Kanit/Kanit-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Kanit';
+  src: url('/fonts/Kanit/Kanit-Light.ttf') format('truetype');
+  font-weight: 300;
+}
+
+body {
+  font-family: 'Kanit', sans-serif;
+  background: rbga(var(--primary));
+}
+
+/* Card */
+.custom-card {
+  @apply max-sm:w-full md:rounded p-1 md:p-6 space-y-4 max-w-full;
+  @media (min-width: 768px) {
+    box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* The card that envolves all the content */
+.chart-card {
+  box-shadow: 0 0 8px 1px rgba(0, 0, 0, 0.2);
+  @apply rounded-[16px] min-h-[240px] md:min-h-[360px] bg-[#3d2811]
+}
+
+.chart-title {
+  @apply flex flex-row align-middle text-[#fdf6ec] text-[20px] p-2 pl-4
+}
+
+.side-list {
+  @apply bg-tertiary w-full min-w-[75vw] md:min-w-[16rem] min-h-[35vh] md:min-h-[50vh] border rounded-[14px] flex flex-col items-center overflow-y-auto max-h-[35vh] md:max-h-[50vh] p-2 gap-1;
+}
+
+/* Buttons */
+.blue-btn {
+  @apply bg-[#c2660a] py-2 px-4 rounded-full text-white font-bold flex flex-row items-center gap-2 disabled:opacity-50 transition ease-in;
+}
+
+.white-btn {
+  @apply bg-white py-1 px-3 rounded-full text-black font-bold flex flex-row items-center gap-2 disabled:opacity-50 transition ease-in;
+}
+
+/* Form */
+.form-group {
+  @apply flex flex-col gap-1 lg:min-w-[20rem];
+}
+
+.form-group > label {
+  @apply font-medium text-base;
+}
+
+.form-group > input,
+textarea {
+  @apply border rounded py-1 px-2 focus:outline-none focus:border-orange-400 focus:ring-orange-400 focus:ring-1 caret-black text-black;
+}
+
+.blue-btn:hover,
+.white-btn:hover {
+  box-shadow: 0 0 5px 1px rgba(0, 0, 0, 0.2);
+}
+
+.loading:after {
+  content: '';
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-color: transparent transparent currentColor transparent;
+  animation: spin 0.5s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.custom-scrollbar {
+  /* width */
+  ::-webkit-scrollbar {
+    @apply w-0;
+  }
+}
